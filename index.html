@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header>
@@ -73,7 +73,7 @@
           <select id="set-select"></select>
         </div>
         <p class="dim set-blurb" id="set-blurb"></p>
-        <p class="dim">Pick a level. Each one is its own story, set somewhere different on campus. A check mark means you've already finished it.</p>
+        <p class="dim">Pick a level. Each one is its own story. A check mark means you've already finished it.</p>
         <div class="level-grid" id="level-grid"></div>
       </div>
     </section>
@@ -126,6 +126,7 @@
         <h2 style="margin-top:16px" id="win-title">🎉 You escaped!</h2>
         <p class="dim" id="win-text"></p>
         <p class="dim">Final time: <strong id="win-time"></strong></p>
+        <button id="btn-continue" style="display:none"></button>
         <button id="btn-restart" class="secondary">Choose a different level</button>
       </div>
     </section>
@@ -140,8 +141,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js"></script>
   <script src="auth.js"></script>
-  <script src="content-v1.js?v=7"></script>
-  <script src="content-v2.js?v=7"></script>
-  <script src="game-engine.js?v=7"></script>
+  <script src="content-v1.js?v=9"></script>
+  <script src="content-v2.js?v=9"></script>
+  <script src="content-v3.js?v=9"></script>
+  <script src="game-engine.js?v=9"></script>
 </body>
 </html>

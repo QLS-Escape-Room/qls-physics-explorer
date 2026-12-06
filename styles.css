@@ -1136,3 +1136,9 @@ footer {
   margin: 8px 0 4px;
   font-size: 0.9rem;
 }
+
+/* A smaller, faded light switch (scenes with lights.scale < 1). Brightens on hover. */
+.light-switch.subtle { opacity: 0.55; transition: opacity 0.2s ease; }
+.light-switch.subtle:hover,
+.light-switch.subtle:focus-visible,
+.light-switch.subtle.is-dark { opacity: 1; }

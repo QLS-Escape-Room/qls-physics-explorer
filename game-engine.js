@@ -368,7 +368,218 @@
     ],
   };
 
-  // ---------- Level sets (V1 and V2) ----------
+  // V3 (Christmas Eve at Filoli): two rooms per level like V2, but the rooms
+  // run as one walk through the mansion. Pictures are wide (1100x619), so the
+  // scene box takes its shape from bgSize.
+  const SCENES_V3 = {
+    regular: [
+      {
+        // The Entrance Rotunda: six snowy trees, the big front door, the key rug
+        bgImage: "art/bg-v3-rotunda.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#ffd36b",
+        lights: { kind: "lights", cx: 60, cy: 240, scale: 0.55 },
+        eqBlocks: [{ x: 90, y: 40, w: 300, h: 110, cols: 1 }],
+        exit: {
+          art: "door",
+          mode: "continue",
+          cx: 520,
+          cy: 300,
+          r: 45,
+          lockedIcon: "🔒",
+          unlockedIcon: "👉",
+          label: "Into the reception room",
+          lockedMsg: "🔒 Solve the clues in the rotunda first.",
+          readyMsg: "Head through the doorway into the reception room!",
+        },
+        props: [
+          { type: "marker", cx: 200, cy: 310, size: 150, label: "Snowy Christmas trees", icon: "🎄" },
+          { type: "marker", cx: 533, cy: 560, size: 120, label: "Filoli key on the green rug", icon: "🛷" },
+        ],
+      },
+      {
+        // The Reception Room: big tree, poinsettia pot, fireplace
+        bgImage: "art/bg-v3-reception.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#ffd36b",
+        lights: { kind: "lights", cx: 1080, cy: 240, scale: 0.55 },
+        eqBlocks: [{ x: 640, y: 25, w: 320, h: 130, cols: 1 }],
+        back: { cx: 1045, cy: 560, r: 40, icon: "↩️", label: "Back to the rotunda" },
+        exit: {
+          art: "trailerLock",
+          mode: "code",
+          slots: 5,
+          rect: { x: 606, y: 215, w: 176, h: 60 },
+          codeLabel: "Door keypad",
+          codePrompt: "The keypad wants five digits. Use the ones from the clues, in the order you found them.",
+          lockedMsg: "🔒 The keypad needs a code. Solve every clue to get all five digits.",
+          readyMsg: "All five digits found. Click the keypad by the door and enter the code!",
+        },
+        props: [
+          { type: "marker", cx: 556, cy: 395, size: 120, label: "Poinsettia pot", icon: "🌺" },
+          { type: "marker", cx: 95, cy: 280, size: 170, label: "Big Christmas tree", icon: "🎄" },
+          { type: "marker", cx: 852, cy: 295, size: 130, label: "Fireplace", icon: "🔥" },
+        ],
+      },
+    ],
+    ap1: [
+      {
+        // The Dining Room: garden doors, the long set table, fireplace
+        bgImage: "art/bg-v3-dining.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#ff8a7a",
+        lights: { kind: "lights", cx: 1080, cy: 140, scale: 0.55 },
+        eqBlocks: [{ x: 330, y: 25, w: 330, h: 100, cols: 1 }],
+        exit: {
+          art: "door",
+          mode: "continue",
+          cx: 640,
+          cy: 290,
+          r: 36,
+          lockedIcon: "🔒",
+          unlockedIcon: "👉",
+          label: "Into the piano room",
+          lockedMsg: "🔒 Solve the clues in the dining room first.",
+          readyMsg: "Head through the far door into the piano room!",
+        },
+        props: [
+          { type: "marker", cx: 120, cy: 290, size: 160, label: "Tall garden doors", icon: "🚪" },
+          { type: "marker", cx: 520, cy: 370, size: 150, label: "Long dining table", icon: "🚂" },
+        ],
+      },
+      {
+        // The Piano Room: grand piano, the flower tree with gifts, chandeliers, the old dresser
+        bgImage: "art/bg-v3-piano.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#ff8a7a",
+        extraHidden: true, // objects here start with no idle glow at all, hover only
+        lights: { kind: "lights", cx: 30, cy: 200, scale: 0.55 },
+        eqBlocks: [{ x: 330, y: 20, w: 430, h: 130, cols: 1 }],
+        back: { cx: 60, cy: 560, r: 40, icon: "↩️", label: "Back to the dining room" },
+        exit: {
+          art: "door",
+          mode: "key",
+          cx: 1000,
+          cy: 425,
+          r: 45,
+          lockedIcon: "🔒",
+          unlockedIcon: "🔓",
+          label: "Old wooden dresser",
+          lockedMsg: "🔒 The door is locked. Solve every clue to have a shot at finding the key.",
+          keyMsg: "The key is hiding somewhere near the old dresser. Look for a glint!",
+          readyMsg: "You have the key. Click the dresser to unlock the way out!",
+        },
+        keySpot: { cx: 1060, cy: 320, size: 55 },
+        props: [
+          { type: "marker", cx: 845, cy: 380, size: 170, label: "Christmas tree and gifts", icon: "🎁" },
+          { type: "marker", cx: 290, cy: 360, size: 140, label: "Grand piano", icon: "🎹" },
+          { type: "marker", cx: 145, cy: 100, size: 120, label: "Crystal chandelier", icon: "💎" },
+        ],
+      },
+    ],
+    apc: [
+      {
+        // The Library: the book tree, the reading desk, the red armchair
+        bgImage: "art/bg-v3-library.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#8fd3ff",
+        lights: { kind: "lights", cx: 1085, cy: 150, scale: 0.55 },
+        eqBlocks: [{ x: 110, y: 10, w: 400, h: 170, cols: 1 }],
+        exit: {
+          art: "door",
+          mode: "continue",
+          cx: 510,
+          cy: 245,
+          r: 32,
+          lockedIcon: "🔒",
+          unlockedIcon: "👉",
+          label: "To the grand staircase",
+          lockedMsg: "🔒 Solve the clues in the library first.",
+          readyMsg: "Head out the door to the grand staircase!",
+        },
+        props: [
+          { type: "marker", cx: 860, cy: 325, size: 170, label: "Book tree", icon: "📚" },
+          { type: "marker", cx: 410, cy: 330, size: 130, label: "Reading desk", icon: "📖" },
+          { type: "marker", cx: 95, cy: 450, size: 160, label: "Red armchair", icon: "🛋️" },
+        ],
+      },
+      {
+        // The Grand Staircase: gold garland, the painted chest, the keypad on the white door
+        bgImage: "art/bg-v3-staircase.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#8fd3ff",
+        lights: { kind: "lights", cx: 615, cy: 210, scale: 0.55 },
+        eqBlocks: [{ x: 800, y: 10, w: 280, h: 170, cols: 1 }],
+        back: { cx: 560, cy: 575, r: 38, icon: "↩️", label: "Back to the library" },
+        exit: {
+          art: "trailerLock",
+          mode: "code",
+          slots: 5,
+          rect: { x: 686, y: 270, w: 176, h: 60 },
+          codeLabel: "Brass keypad",
+          codePrompt: "The keypad wants five digits. Use the ones from the clues, in the order you found them.",
+          lockedMsg: "🔒 The keypad needs a code. Solve every clue to get all five digits.",
+          readyMsg: "All five digits found. Click the keypad on the door and enter the code!",
+        },
+        props: [
+          { type: "marker", cx: 950, cy: 470, size: 170, label: "Painted chest", icon: "🧰" },
+          { type: "marker", cx: 245, cy: 360, size: 180, label: "Gold garland on the banister", icon: "✨" },
+        ],
+      },
+    ],
+    ib: [
+      {
+        // The Game Room: billiard table and its chandelier, the stained glass lamp
+        bgImage: "art/bg-v3-gameroom.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#c9a6ff",
+        lights: { kind: "lights", cx: 345, cy: 300, scale: 0.55 },
+        eqBlocks: [{ x: 490, y: 8, w: 600, h: 130, cols: 2 }],
+        exit: {
+          art: "door",
+          mode: "continue",
+          cx: 610,
+          cy: 280,
+          r: 30,
+          lockedIcon: "🔒",
+          unlockedIcon: "👉",
+          label: "Into the study",
+          lockedMsg: "🔒 Finish the checklist steps in the game room first.",
+          readyMsg: "Head through the far door into the study!",
+        },
+        props: [
+          { type: "marker", cx: 832, cy: 310, size: 120, label: "Stained glass lamp", icon: "💡" },
+          { type: "marker", cx: 510, cy: 280, size: 140, label: "Billiard table and chandelier", icon: "🎱" },
+        ],
+      },
+      {
+        // The Study: the tree by the windows, opened presents, the fireplace with the stocking
+        bgImage: "art/bg-v3-study.jpg",
+        bgSize: { w: 1100, h: 619 },
+        glow: "#c9a6ff",
+        lights: { kind: "lights", cx: 1085, cy: 250, scale: 0.55 },
+        eqBlocks: [{ x: 620, y: 8, w: 470, h: 215, cols: 2 }],
+        back: { cx: 1045, cy: 570, r: 38, icon: "↩️", label: "Back to the game room" },
+        exit: {
+          art: "trailerLock",
+          mode: "code",
+          slots: 5,
+          rect: { x: 321, y: 200, w: 176, h: 60 },
+          codeLabel: "Garden door lock",
+          codePrompt: "The lock wants five characters. Use the ones from the checklist, in the order you found them.",
+          lockedMsg: "🔒 The garden door needs a code. Finish the whole checklist to get every character.",
+          readyMsg: "The checklist is done. Click the garden door lock and enter the code!",
+        },
+        props: [
+          { type: "marker", cx: 595, cy: 290, size: 150, label: "Christmas tree", icon: "🎄" },
+          { type: "marker", cx: 330, cy: 520, size: 150, label: "Opened presents", icon: "🎁" },
+          { type: "marker", cx: 140, cy: 360, size: 150, label: "Fireplace and stocking", icon: "🧦" },
+        ],
+      },
+    ],
+  };
+
+  // ---------- Level sets (V1, V2, V3) ----------
   // Both sets play through the same engine. V1 keeps its original level keys,
   // so existing results and checkmarks are untouched. V2 keys get a "v2_"
   // prefix so the two sets never share a saved result.
@@ -376,7 +587,7 @@
     {
       id: "v1",
       label: "V1",
-      tagline: "The original levels",
+      tagline: "the original levels",
       blurb: "One room per level. Photos of campus, five clues each.",
       prefix: "",
       meta: LEVEL_META_V1,
@@ -386,12 +597,23 @@
     {
       id: "v2",
       label: "V2",
-      tagline: "The new levels",
+      tagline: "the new levels",
       blurb: "A hallway and a room per level, with illustrated scenes. You can walk back and forth between them.",
       prefix: "v2_",
       meta: LEVEL_META_V2,
       levels: LEVELS_V2,
       scenes: SCENES_V2,
+    },
+    {
+      id: "v3",
+      label: "V3",
+      tagline: "Christmas Eve at Filoli",
+      blurb: "Locked inside the Filoli mansion on Christmas Eve. Two rooms per level, and the levels run one into the next.",
+      prefix: "v3_",
+      continuous: true, // the win screen offers "Continue to the next level"
+      meta: LEVEL_META_V3,
+      levels: LEVELS_V3,
+      scenes: SCENES_V3,
     },
   ];
   const ALL_META = [];
@@ -463,7 +685,7 @@
         const opt = document.createElement("option");
         opt.value = set.id;
         opt.textContent =
-          `${set.label}${set === LATEST_SET ? " (latest)" : ""}, ${set.tagline.toLowerCase()}, ` +
+          `${set.label}${set === LATEST_SET ? " (latest)" : ""}, ${set.tagline}, ` +
           `${done} / ${set.meta.length} done`;
         select.appendChild(opt);
       });
@@ -700,11 +922,11 @@
   function buildLockPlateSVG(room, x, y, slotW, slotH) {
     const gap = 6;
     const pad = 6;
-    const count = room.puzzles.length;
+    const count = (currentScene().exit.slots) || room.puzzles.length;
     const plateW = count * slotW + (count - 1) * gap + pad * 2;
     const plateH = slotH + pad * 2;
     const cx = x + plateW / 2;
-    const slots = room.puzzles
+    const slots = Array.from({ length: count })
       .map((p, i) => {
         const sx = x + pad + i * (slotW + gap);
         return `
@@ -928,9 +1150,12 @@
     const { kind, cx, cy } = scene.lights;
     const dn = kind === "daynight";
     if (dn) return buildSunSVG(scene.lights);
+    // `scale` below 1 draws a smaller, faded switch that brightens on hover.
+    const sc = scene.lights.scale || 1;
+    const subtle = sc < 1 ? " subtle" : "";
     return `
-    <svg class="hotspot light-switch${state.lightsOff ? " is-dark" : ""}" data-hotspot="lights"
-         x="${cx - 24}" y="${cy - 36}" width="48" height="72" viewBox="0 0 48 72"
+    <svg class="hotspot light-switch${subtle}${state.lightsOff ? " is-dark" : ""}" data-hotspot="lights"
+         x="${cx - 24 * sc}" y="${cy - 36 * sc}" width="${48 * sc}" height="${72 * sc}" viewBox="0 0 48 72"
          tabindex="0" role="button" aria-label="${dn ? "Day and night switch" : "Light switch"}">
       <rect class="switch-plate" x="3" y="3" width="42" height="66" rx="7" />
       <text class="switch-label" x="24" y="17" text-anchor="middle" font-size="${dn ? 12 : 8}">${dn ? "☀️" : "ON"}</text>
@@ -953,7 +1178,7 @@
     // Exit goes under the props so a prop that overlaps it still gets the click.
     return `
     <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" class="scene-svg${scene.extraHidden ? " scene-extra-hidden" : ""}${state.lightsOff ? " dark" : ""}">
-      <image class="scene-bg" x="0" y="0" width="${w}" height="${h}" href="${scene.bgImage}?v=7" />
+      <image class="scene-bg" x="0" y="0" width="${w}" height="${h}" href="${scene.bgImage}?v=9" />
       <rect class="dark-veil" x="0" y="0" width="${w}" height="${h}" fill="${veil}" />
       ${buildEquationTextSVG()}
       ${buildExitSVG(scene, room)}
@@ -971,7 +1196,9 @@
   function renderScene() {
     const room = activeLevel.rooms[state.roomIndex];
     const scene = currentScene();
-    document.getElementById("scene-container").innerHTML = buildRoomSceneSVG(scene, room);
+    const container = document.getElementById("scene-container");
+    container.style.aspectRatio = `${scene.bgSize.w} / ${scene.bgSize.h}`;
+    container.innerHTML = buildRoomSceneSVG(scene, room);
     updateProgressionUI();
   }
 
@@ -1628,7 +1855,29 @@
       state.equationsOn
     );
     renderWinScene();
+    renderContinueButton(meta);
     showScreen("win");
+  }
+
+  // Continuous sets (V3) chain their levels: the win screen offers the next
+  // level of the same set. Every level is still open from the menu too.
+  function nextLevelKey(meta) {
+    if (!meta) return null;
+    const set = LEVEL_SETS.find((s) => s.id === meta.setId);
+    if (!set || !set.continuous) return null;
+    const inSet = ALL_META.filter((m) => m.setId === set.id);
+    const next = inSet[inSet.findIndex((m) => m.key === meta.key) + 1];
+    return next || null;
+  }
+
+  function renderContinueButton(meta) {
+    const btn = document.getElementById("btn-continue");
+    const next = nextLevelKey(meta);
+    btn.style.display = next ? "" : "none";
+    if (next) {
+      btn.textContent = `Continue to ${next.label}: ${next.story} 👉`;
+      btn.dataset.key = next.key;
+    }
   }
 
   // scene click/keyboard delegation (bound once)
@@ -1738,6 +1987,10 @@
   document.getElementById("btn-change-level").addEventListener("click", goToLevelSelect);
   document.getElementById("btn-back-to-levels").addEventListener("click", goToLevelSelect);
   document.getElementById("btn-restart").addEventListener("click", goToLevelSelect);
+  document.getElementById("btn-continue").addEventListener("click", (e) => {
+    const key = e.currentTarget.dataset.key;
+    if (key) selectLevel(key);
+  });
 
   // ---------- Sign-in gate ----------
 
